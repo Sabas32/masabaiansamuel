@@ -2,6 +2,7 @@ import { Sora, Space_Grotesk } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { FooterCTA } from "@/components/FooterCTA";
 import { ReactiveBackground } from "@/components/ReactiveBackground";
+import { Preloader } from "@/components/Preloader";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Toaster } from "@/components/ui/sonner";
 import "@/styles/globals.css";
@@ -49,9 +50,10 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning>
       <body className={`${sora.variable} ${spaceGrotesk.variable} bg-background text-foreground antialiased`}>
         <ThemeProvider>
+          <Preloader />
           <ReactiveBackground />
           <div className="app-noise" aria-hidden="true" />
-          <div className="relative z-10">
+          <div className="app-shell relative z-10">
             <Navbar />
             <main className="mx-auto w-full max-w-6xl px-5 pb-12 md:px-8">{children}</main>
             <FooterCTA />
