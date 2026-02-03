@@ -1,0 +1,161 @@
+"use client";
+
+import { cn } from "@/lib/utils";
+
+import React, {
+  createContext,
+  useState,
+  useContext,
+  useRef,
+  useEffect,
+  useCallback,
+} from "react";
+
+const MouseEnterContext = createContext(undefined);
+
+export const CardContainer = ({
+  children,
+  className,
+  containerClassName,
+  rotateDivider = 52,
+  maxTilt = 6,
+  freezeOnFocusWithin = true,
+}) => {
+  const containerRef = useRef(null);
+  const [isMouseEntered, setIsMouseEntered] = useState(false);
+  const [isFocusWithin, setIsFocusWithin] = useState(false);
+
+  const resetTransform = useCallback(() => {
+    if (!containerRef.current) return;
+    containerRef.current.style.transform = "rotateY(0deg) rotateX(0deg)";
+  }, []);
+
+  const handleMouseMove = (e) => {
+    if (!containerRef.current || (freezeOnFocusWithin && isFocusWithin)) return;
+    const { left, top, width, height } =
+      containerRef.current.getBoundingClientRect();
+    const rawX = (e.clientX - left - width / 2) / rotateDivider;
+    const rawY = (e.clientY - top - height / 2) / rotateDivider;
+    const x = Math.max(-maxTilt, Math.min(maxTilt, rawX));
+    const y = Math.max(-maxTilt, Math.min(maxTilt, rawY));
+    containerRef.current.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+  };
+
+  const handleMouseEnter = () => {
+    if (freezeOnFocusWithin && isFocusWithin) return;
+    setIsMouseEntered(true);
+  };
+
+  const handleMouseLeave = () => {
+    setIsMouseEntered(false);
+    resetTransform();
+  };
+
+  const handleFocusCapture = () => {
+    if (!freezeOnFocusWithin) return;
+    setIsFocusWithin(true);
+    setIsMouseEntered(false);
+    resetTransform();
+  };
+
+  const handleBlurCapture = (event) => {
+    if (!freezeOnFocusWithin) return;
+    if (event.currentTarget.contains(event.relatedTarget)) return;
+    setIsFocusWithin(false);
+  };
+
+  useEffect(() => {
+    if (freezeOnFocusWithin && isFocusWithin) {
+      resetTransform();
+    }
+  }, [freezeOnFocusWithin, isFocusWithin, resetTransform]);
+
+  return (
+    <MouseEnterContext.Provider value={[isMouseEntered, setIsMouseEntered]}>
+      <div
+        className={cn("py-20 flex items-center justify-center", containerClassName)}
+        style={{
+          perspective: "1000px",
+        }}>
+        <div
+          ref={containerRef}
+          onMouseEnter={handleMouseEnter}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          onFocusCapture={handleFocusCapture}
+          onBlurCapture={handleBlurCapture}
+          className={cn(
+            "flex items-center justify-center relative transition-all duration-300 ease-out",
+            className
+          )}
+          style={{
+            transformStyle: "preserve-3d",
+          }}>
+          {children}
+        </div>
+      </div>
+    </MouseEnterContext.Provider>
+  );
+};
+
+export const CardBody = ({
+  children,
+  className
+}) => {
+  return (
+    <div
+      className={cn(
+        "h-96 w-96 [transform-style:preserve-3d]  [&>*]:[transform-style:preserve-3d]",
+        className
+      )}>
+      {children}
+    </div>
+  );
+};
+
+export const CardItem = ({
+  as: Tag = "div",
+  children,
+  className,
+  translateX = 0,
+  translateY = 0,
+  translateZ = 0,
+  rotateX = 0,
+  rotateY = 0,
+  rotateZ = 0,
+  ...rest
+}) => {
+  const ref = useRef(null);
+  const [isMouseEntered] = useMouseEnter();
+
+  const handleAnimations = useCallback(() => {
+    if (!ref.current) return;
+    if (isMouseEntered) {
+      ref.current.style.transform = `translateX(${translateX}px) translateY(${translateY}px) translateZ(${translateZ}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`;
+    } else {
+      ref.current.style.transform = `translateX(0px) translateY(0px) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg)`;
+    }
+  }, [isMouseEntered, rotateX, rotateY, rotateZ, translateX, translateY, translateZ]);
+
+  useEffect(() => {
+    handleAnimations();
+  }, [handleAnimations]);
+
+  return (
+    <Tag
+      ref={ref}
+      className={cn("w-fit transition duration-200 ease-linear", className)}
+      {...rest}>
+      {children}
+    </Tag>
+  );
+};
+
+// Create a hook to use the context
+export const useMouseEnter = () => {
+  const context = useContext(MouseEnterContext);
+  if (context === undefined) {
+    throw new Error("useMouseEnter must be used within a MouseEnterProvider");
+  }
+  return context;
+};

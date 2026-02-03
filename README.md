@@ -1,36 +1,128 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Masaba Ian Samuel - Portfolio
+
+Premium personal portfolio built with Next.js App Router, focused on frontend craft, design-to-code execution, and product-ready UI quality.
+
+## Live Positioning
+
+- **Name:** Masaba Ian Samuel
+- **Role:** COO & Head Frontend Developer + UI/Design Personnel
+- **Company:** Tak Kinship
+- **Core message:** "I can create what I see" - pixel-perfect recreation with practical UX improvements.
+
+## Tech Stack
+
+- Next.js 16 (App Router, JavaScript)
+- React 19
+- Tailwind CSS v4
+- shadcn/ui
+- Aceternity UI components (Webcam Pixel Grid, 3D Card)
+- next-themes (theme switch)
+- Sonner (toasts)
+
+## Key Features
+
+- Premium multi-page portfolio (`/`, `/work`, `/about`, `/contact`)
+- Real project case studies with category filters
+- 3D card interactions with reduced-motion and form-focus safety
+- Smooth reveal animations (CSS + IntersectionObserver)
+- Reactive themed background
+- Contact form with FormSubmit integration
+- SEO-ready metadata + sitemap + robots
+- Initials favicon (`MIS`)
+
+## Project Structure
+
+```txt
+app/
+  page.js
+  work/page.js
+  about/page.js
+  contact/page.js
+  layout.js
+  sitemap.js
+  robots.js
+  icon.svg
+components/
+  ...UI and page sections
+data/
+  projects.js
+  metrics.js
+  skills.js
+  timeline.js
+  testimonials.js
+lib/
+  analytics.js
+  useInView.js
+  useReducedMotion.js
+styles/
+  globals.css
+public/
+  images/
+  Masaba-Ian-Samuel-CV.pdf
+  og-template.svg
+```
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+npm start
+```
 
-## Learn More
+> Build currently uses webpack (`next build --webpack`) for local stability.
 
-To learn more about Next.js, take a look at the following resources:
+## Content Management
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Edit these files to update portfolio content:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Projects and highlights: `data/projects.js`
+- Metrics: `data/metrics.js`
+- Skills: `data/skills.js`
+- Timeline: `data/timeline.js`
+- Testimonials: `data/testimonials.js`
 
-## Deploy on Vercel
+## Contact Form
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The contact form posts to FormSubmit:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Endpoint: `https://formsubmit.co/ajax/masabaian332@gmail.com`
+- File: `components/ContactForm.jsx`
+
+## Social Links
+
+Configured in `components/ContactForm.jsx`:
+
+- LinkedIn: `https://www.linkedin.com/in/masaba-ian-0b6050259/`
+- GitHub: `https://github.com/Sabas32`
+
+## Assets
+
+- Hero profile image: `public/images/profile/masaba-ian-samuel.jpg`
+- CV file: `public/Masaba-Ian-Samuel-CV.pdf`
+- Slider visuals: `public/images/slider/*`
+
+## Deployment
+
+You can deploy on Vercel, Netlify, or any Node-compatible host.
+
+Recommended workflow:
+
+1. Push to GitHub
+2. Import repo into your host
+3. Set build command: `npm run build`
+4. Set start command: `npm start`
+
+## Author
+
+**Masaba Ian Samuel**  
+COO & Head Frontend Developer, Tak Kinship

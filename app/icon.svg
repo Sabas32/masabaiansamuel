@@ -1,0 +1,11 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg)"/>
+  <rect x="12" y="12" width="104" height="104" rx="24" stroke="white" stroke-opacity="0.35"/>
+  <text x="64" y="76" text-anchor="middle" fill="white" font-size="44" font-family="Arial, sans-serif" font-weight="700" letter-spacing="1">MIS</text>
+</svg>

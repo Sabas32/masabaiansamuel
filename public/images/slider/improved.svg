@@ -1,0 +1,16 @@
+<svg width='1600' height='1000' viewBox='0 0 1600 1000' xmlns='http://www.w3.org/2000/svg'>
+  <defs>
+    <linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'>
+      <stop offset='0%' stop-color='#164e63'/>
+      <stop offset='100%' stop-color='#14b8a6'/>
+    </linearGradient>
+  </defs>
+  <rect width='1600' height='1000' fill='url(#bg)'/>
+  <rect x='80' y='80' width='1440' height='840' rx='30' fill='rgba(255,255,255,0.08)' stroke='rgba(255,255,255,0.2)'/>
+  <rect x='130' y='140' width='540' height='760' rx='20' fill='rgba(255,255,255,0.09)'/>
+  <rect x='710' y='140' width='760' height='220' rx='20' fill='rgba(255,255,255,0.09)'/>
+  <rect x='710' y='390' width='760' height='230' rx='20' fill='rgba(255,255,255,0.09)'/>
+  <rect x='710' y='650' width='760' height='250' rx='20' fill='rgba(255,255,255,0.09)'/>
+  <text x='140' y='210' fill='white' font-family='Arial, sans-serif' font-size='44' font-weight='700'>Improved Version</text>
+  <text x='140' y='260' fill='rgba(255,255,255,0.8)' font-family='Arial, sans-serif' font-size='24'>Design-to-code comparison</text>
+</svg>
