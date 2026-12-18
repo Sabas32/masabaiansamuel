@@ -22,6 +22,14 @@ const ISCC_PROJECTS = [
     href: "https://dashboard.interschoolscoding.com/",
     kind: "Dashboard",
   },
+  {
+    id: "iscc-paid-programmes-dashboard",
+    name: "ISCC Paid Programmes Dashboard",
+    role: "Paid programmes dashboard",
+    note: "The Interschool Coding dashboard for paid programmes and learner access.",
+    href: "https://programs.interschoolscoding.com/auth/login",
+    kind: "Dashboard",
+  },
 ];
 
 const PROJECTS = [
