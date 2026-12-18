@@ -23,6 +23,21 @@ const SERVICES = [
   },
 ]
 
+const WORK_CONTEXT = [
+  {
+    company: 'ISCC',
+    role: 'Product & Frontend Delivery',
+    body:
+      'Building and refining learner, admin, and school-facing experiences by turning evolving product requirements into reliable, responsive interfaces.',
+  },
+  {
+    company: 'Tak Kinship',
+    role: 'COO & Head Frontend Developer',
+    body:
+      'Leading product delivery, frontend direction, and UI quality across client and product work from scope through release.',
+  },
+]
+
 const SubHeader = () => {
   return (
     <div className='min-w-0 lg:pt-[1.4vw]'>
@@ -44,6 +59,23 @@ const SubHeader = () => {
             <article key={service.title} className='about-inline-services__item'>
               <h4>{service.title}</h4>
               <p>{service.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div className='about-inline-services mt-8 md:mt-12'>
+        <div className='about-inline-services__head'>
+          <span className='about-inline-services__label'>WHERE I WORK</span>
+        </div>
+        <div className='about-inline-services__grid'>
+          {WORK_CONTEXT.map((work) => (
+            <article key={work.company} className='about-inline-services__item'>
+              <h4>{work.company}</h4>
+              <p className='!mt-2 !text-[0.7em] !font-semibold !uppercase !tracking-[0.12em] !opacity-60'>
+                {work.role}
+              </p>
+              <p>{work.body}</p>
             </article>
           ))}
         </div>
