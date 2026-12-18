@@ -1131,7 +1131,9 @@ html {
   }
 
   #hero-heading {
-    top: 50%;
+    /* Keep the wordmark at face level on narrow screens, where it remains
+       legible around the portrait instead of being swallowed by the torso. */
+    top: 39%;
     left: 50%;
     transform: translate(-50%, -50%);
     display: flex;
@@ -1300,7 +1302,7 @@ html {
 @media (max-width: 480px) {
   #hero-heading {
     font-size: clamp(3rem, 17vw, 5.5rem);
-    top: 50%;
+    top: 39%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 94%;
