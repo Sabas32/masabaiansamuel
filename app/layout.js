@@ -8,19 +8,20 @@ export const metadata = {
   },
 }
 
-// Tiny script that runs synchronously before the body paints. It reads the
-// theme the user previously picked from localStorage and applies the
-// corresponding `data-theme` attribute on the <html> element. Without this,
-// the page would flash the default light theme for one frame on every reload
-// when the user is using dark mode. Default is light when nothing is saved.
+// Tiny script that runs synchronously before the body paints. A saved manual
+// preference wins; otherwise the visitor's device preference is used. This
+// prevents a theme flash while still allowing the toggle to override system
+// preference on every later visit.
 const themeBootstrap = `
 (function () {
   try {
     var saved = localStorage.getItem('theme');
-    var theme = saved === 'dark' ? 'dark' : 'light';
+    var hasSavedTheme = saved === 'light' || saved === 'dark';
+    var systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = hasSavedTheme ? saved : (systemPrefersDark ? 'dark' : 'light');
     document.documentElement.dataset.theme = theme;
   } catch (e) {
-    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 })();
 `;
