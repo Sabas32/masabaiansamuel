@@ -59,45 +59,27 @@ const HeroSection = () => {
       animation: gsap.to(endLineRef.current, { autoAlpha: 1, ease: "none" }),
     });
 
-    // iOS 13+ requires explicit permission to receive deviceorientation events.
-    // parallax-js uses those events automatically on mobile (gyroscope mode),
-    // so we ask for permission on the first user gesture.
-    const requestGyroPermission = () => {
-      if (
-        typeof DeviceOrientationEvent !== "undefined" &&
-        typeof DeviceOrientationEvent.requestPermission === "function"
-      ) {
-        DeviceOrientationEvent.requestPermission().catch(() => {});
-      }
-    };
-    const handleFirstGesture = () => {
-      requestGyroPermission();
-      window.removeEventListener("touchstart", handleFirstGesture);
-      window.removeEventListener("click", handleFirstGesture);
-    };
-    window.addEventListener("touchstart", handleFirstGesture, { once: true, passive: true });
-    window.addEventListener("click", handleFirstGesture, { once: true });
+    const isTouchDevice =
+      window.matchMedia("(hover: none), (pointer: coarse)").matches ||
+      window.innerWidth < 1024;
 
-    // Initialize wagerfield/parallax (parallax-js) after GSAP reveal finishes.
-    // On touch devices we keep the gyroscope-driven motion, but soften the
-    // movement so the hero still feels stable on phones.
+    // Keep the desktop cursor parallax, but never initialise parallax-js on
+    // touch devices: it installs document-level gesture handlers that can
+    // interfere with normal page scrolling.
     const initParallax = async () => {
-      if (typeof window === "undefined" || !sectionRef.current) return;
-      const isTouch =
-        window.matchMedia("(hover: none), (pointer: coarse)").matches ||
-        window.innerWidth < 1024;
+      if (typeof window === "undefined" || !sectionRef.current || isTouchDevice) return;
       try {
         const mod = await import("parallax-js");
         const Parallax = mod.default || mod;
         if (!sectionRef.current) return;
         parallaxInstanceRef.current = new Parallax(sectionRef.current, {
           relativeInput: true,
-          hoverOnly: !isTouch,
+          hoverOnly: true,
           selector: ".hero-layer",
-          scalarX: isTouch ? 4 : 2,
-          scalarY: isTouch ? 4 : 2,
-          frictionX: isTouch ? 0.18 : 0.1,
-          frictionY: isTouch ? 0.18 : 0.1,
+          scalarX: 2,
+          scalarY: 2,
+          frictionX: 0.1,
+          frictionY: 0.1,
         });
       } catch (err) {
         console.error("Failed to init parallax-js:", err);
@@ -191,8 +173,6 @@ const HeroSection = () => {
         } catch (e) {}
         parallaxInstanceRef.current = null;
       }
-      window.removeEventListener("touchstart", handleFirstGesture);
-      window.removeEventListener("click", handleFirstGesture);
     };
   }, []);
 
