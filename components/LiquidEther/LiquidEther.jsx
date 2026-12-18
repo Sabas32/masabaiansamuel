@@ -23,7 +23,8 @@ export default function LiquidEther({
   autoIntensity = 2.2,
   takeoverDuration = 0.25,
   autoResumeDelay = 1000,
-  autoRampDuration = 0.6
+  autoRampDuration = 0.6,
+  enableTouch = false
 }) {
   const mountRef = useRef(null);
   const webglRef = useRef(null);
@@ -140,18 +141,26 @@ export default function LiquidEther({
         this._onTouchMove = this.onDocumentTouchMove.bind(this);
         this._onTouchEnd = this.onTouchEnd.bind(this);
         this._onDocumentLeave = this.onDocumentLeave.bind(this);
+        this.enableTouch = false;
       }
-      init(container) {
+      init(container, { enableTouchInput = false } = {}) {
         this.container = container;
         this.docTarget = container.ownerDocument || null;
         const defaultView =
           (this.docTarget && this.docTarget.defaultView) || (typeof window !== 'undefined' ? window : null);
         if (!defaultView) return;
         this.listenerTarget = defaultView;
+        this.enableTouch = enableTouchInput;
         this.listenerTarget.addEventListener('mousemove', this._onMouseMove);
-        this.listenerTarget.addEventListener('touchstart', this._onTouchStart, { passive: true });
-        this.listenerTarget.addEventListener('touchmove', this._onTouchMove, { passive: true });
-        this.listenerTarget.addEventListener('touchend', this._onTouchEnd);
+        // A decorative canvas must never participate in the mobile gesture
+        // stream. Even passive global touch listeners can keep a busy WebGL
+        // frame loop alive during a swipe and make native scrolling feel
+        // locked on lower-powered phones. Mouse interaction remains intact.
+        if (this.enableTouch) {
+          this.listenerTarget.addEventListener('touchstart', this._onTouchStart, { passive: true });
+          this.listenerTarget.addEventListener('touchmove', this._onTouchMove, { passive: true });
+          this.listenerTarget.addEventListener('touchend', this._onTouchEnd);
+        }
         if (this.docTarget) {
           this.docTarget.addEventListener('mouseleave', this._onDocumentLeave);
         }
@@ -159,9 +168,11 @@ export default function LiquidEther({
       dispose() {
         if (this.listenerTarget) {
           this.listenerTarget.removeEventListener('mousemove', this._onMouseMove);
-          this.listenerTarget.removeEventListener('touchstart', this._onTouchStart);
-          this.listenerTarget.removeEventListener('touchmove', this._onTouchMove);
-          this.listenerTarget.removeEventListener('touchend', this._onTouchEnd);
+          if (this.enableTouch) {
+            this.listenerTarget.removeEventListener('touchstart', this._onTouchStart);
+            this.listenerTarget.removeEventListener('touchmove', this._onTouchMove);
+            this.listenerTarget.removeEventListener('touchend', this._onTouchEnd);
+          }
         }
         if (this.docTarget) {
           this.docTarget.removeEventListener('mouseleave', this._onDocumentLeave);
@@ -930,7 +941,7 @@ export default function LiquidEther({
       constructor(props) {
         this.props = props;
         Common.init(props.$wrapper);
-        Mouse.init(props.$wrapper);
+        Mouse.init(props.$wrapper, { enableTouchInput: props.enableTouch });
         Mouse.autoIntensity = props.autoIntensity;
         Mouse.takeoverDuration = props.takeoverDuration;
         this.lastUserInteraction = performance.now();
@@ -1018,7 +1029,8 @@ export default function LiquidEther({
       autoIntensity,
       takeoverDuration,
       autoResumeDelay,
-      autoRampDuration
+      autoRampDuration,
+      enableTouch
     });
     webglRef.current = webgl;
 
@@ -1113,7 +1125,8 @@ export default function LiquidEther({
     autoIntensity,
     takeoverDuration,
     autoResumeDelay,
-    autoRampDuration
+    autoRampDuration,
+    enableTouch
   ]);
 
   useEffect(() => {
@@ -1163,7 +1176,8 @@ export default function LiquidEther({
     autoIntensity,
     takeoverDuration,
     autoResumeDelay,
-    autoRampDuration
+    autoRampDuration,
+    enableTouch
   ]);
 
   return <div ref={mountRef} className={`liquid-ether-container ${className || ''}`} style={style} />;
