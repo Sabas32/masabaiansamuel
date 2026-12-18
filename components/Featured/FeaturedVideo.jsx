@@ -18,7 +18,7 @@ const FeaturedVideo = ({ sectionRef }) => {
     <div className="relative mx-auto aspect-[856/1024] w-full max-w-[22rem] overflow-hidden rounded-3xl lg:max-w-none">
       <motion.div className="absolute inset-0" initial={false} animate={{ scale: zoomed ? 1.08 : 1 }}>
         <Image
-          src="/images/profile/masaba-ian-samuel.jpg"
+          src="/images/profile/about-portrait.jpg"
           alt="Portrait of Masaba Ian Samuel"
           fill
           priority
