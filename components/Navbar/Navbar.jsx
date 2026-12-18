@@ -112,13 +112,12 @@ function Navbar() {
         </div>
       </div>
 
-      {/* Mobile menu overlay — only rendered on small screens. Covers the
-          viewport below the navbar with navigation + contact buttons. */}
+      {/* The overlay is mounted only while open. Keeping a transparent menu
+          in the DOM leaves its links tappable over the page on mobile. */}
+      {mobileOpen && (
       <div
-        className={`fixed inset-0 z-[100000] lg:hidden transition-opacity duration-300 ${
-          mobileOpen ? "opacity-100 pointer-events-auto visible" : "opacity-0 invisible pointer-events-none"
-        }`}
-        aria-hidden={!mobileOpen}
+        className="fixed inset-0 z-[100000] lg:hidden opacity-100"
+        aria-hidden="false"
       >
         <div
           className="absolute inset-0 bg-bg"
@@ -134,11 +133,11 @@ function Navbar() {
                 key={item.target}
                 href={item.target === "top" ? "#" : `#${item.target}`}
                 onClick={(e) => handleMobileNav(e, item.target)}
-                className="flex items-center justify-between py-4 border-b border-theme-border text-fg text-3xl font-semibold transition-colors duration-200 hover:text-brblue"
+                className=" flex items-center justify-between py-4 border-b border-theme-border text-fg text-3xl font-semibold transition-colors duration-200 hover:text-brblue"
                 style={{
                   letterSpacing: "-0.03em",
-                  transform: mobileOpen ? "translateY(0)" : "translateY(20px)",
-                  opacity: mobileOpen ? 1 : 0,
+                  transform: "translateY(0)",
+                  opacity: 1,
                   transition: `transform 0.4s ease ${0.05 + i * 0.05}s, opacity 0.4s ease ${
                     0.05 + i * 0.05
                   }s, color 0.2s ease`,
@@ -182,6 +181,7 @@ function Navbar() {
           </div>
         </div>
       </div>
+      )}
 
       {/* Navbar large screen */}
       <div className="fixed top-0 left-0 w-full px-6 lg:px-20 z-[100001] ">
