@@ -38,11 +38,19 @@ const WORK_CONTEXT = [
   },
 ]
 
-const BACKEND_STACK = [
-  { name: 'Django', detail: 'Maintainable web backends and product APIs.' },
-  { name: 'Python', detail: 'Application logic, automation, and data workflows.' },
-  { name: 'SQL', detail: 'Querying and shaping relational product data.' },
-  { name: 'PostgreSQL', detail: 'Reliable relational storage for production systems.' },
+const TECH_STACK = [
+  {
+    label: 'Frontend',
+    items: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS', 'Responsive Design', 'UI/UX', 'Component Systems'],
+  },
+  {
+    label: 'Motion & Tools',
+    items: ['Framer Motion', 'GSAP', 'React Spring', 'Three.js', 'React Three Fiber', 'Lenis', 'Git', 'GitHub'],
+  },
+  {
+    label: 'Backend',
+    items: ['Django', 'Python', 'SQL', 'PostgreSQL'],
+  },
 ]
 
 const SubHeader = () => {
@@ -92,11 +100,11 @@ const SubHeader = () => {
         <div className='about-inline-services__head'>
           <span className='about-inline-services__label'>TECHNICAL STACK</span>
         </div>
-        <div className='about-inline-services__grid'>
-          {BACKEND_STACK.map((technology) => (
-            <article key={technology.name} className='about-inline-services__item'>
-              <h4>{technology.name}</h4>
-              <p>{technology.detail}</p>
+        <div className='tech-stack-compact'>
+          {TECH_STACK.map((group) => (
+            <article key={group.label} className='tech-stack-compact__group'>
+              <h4>{group.label}</h4>
+              <p>{group.items.join(' · ')}</p>
             </article>
           ))}
         </div>

@@ -430,6 +430,40 @@ html {
   opacity: 0.8;
 }
 
+/* Compact technical inventory: deliberately text-led so the full stack
+   stays scannable without turning the About panel into a card grid. */
+.tech-stack-compact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(1rem, 1.5vw, 2rem);
+  border-top: 1.5px solid var(--color-border);
+}
+
+.tech-stack-compact__group {
+  padding: clamp(1rem, 1.25vw, 1.5rem) 0;
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+.tech-stack-compact__group:not(:last-child) {
+  padding-right: clamp(0.75rem, 1vw, 1.25rem);
+  border-right: 1.5px solid var(--color-border);
+}
+
+.tech-stack-compact__group h4 {
+  margin: 0;
+  font-size: clamp(0.75rem, 0.82vw, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.tech-stack-compact__group p {
+  margin: 0.65rem 0 0;
+  font-size: clamp(0.75rem, 0.82vw, 0.95rem);
+  line-height: 1.55;
+  opacity: 0.72;
+}
+
 @media (min-width: 1024px) {
   .about-inline-services__head {
     padding-bottom: 0.9vw;
@@ -623,6 +657,15 @@ html {
   .about-inline-services__item:nth-child(odd),
   .about-inline-services__item:nth-child(even) {
     padding-inline: 0;
+    border-right: 0;
+  }
+
+  .tech-stack-compact {
+    grid-template-columns: 1fr;
+  }
+
+  .tech-stack-compact__group:not(:last-child) {
+    padding-right: 0;
     border-right: 0;
   }
 }
