@@ -1112,13 +1112,15 @@ html {
 
   #hero-img {
     position: absolute;
-    top: 54%;
+    /* Mobile is a portrait composition, not a reduced desktop crop. Raise
+       and enlarge the image so the subject owns the first viewport. */
+    top: 52%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: min(76vw, 28rem);
-    max-width: 76vw;
-    height: min(58vh, 36rem);
-    max-height: 58vh;
+    width: min(92vw, 32rem);
+    max-width: 92vw;
+    height: min(68svh, 42rem);
+    max-height: 68svh;
     z-index: 10;
   }
 
@@ -1305,9 +1307,10 @@ html {
   }
 
   #hero-img {
-    top: 56%;
-    width: min(82vw, 22rem);
-    height: min(54vh, 30rem);
+    top: 52%;
+    width: min(94vw, 25rem);
+    height: min(70svh, 38rem);
+    max-height: 70svh;
   }
 
   #hero-stroke-1 {
