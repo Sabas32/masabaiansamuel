@@ -23,8 +23,7 @@ export default function LiquidEther({
   autoIntensity = 2.2,
   takeoverDuration = 0.25,
   autoResumeDelay = 1000,
-  autoRampDuration = 0.6,
-  enableTouch = true
+  autoRampDuration = 0.6
 }) {
   const mountRef = useRef(null);
   const webglRef = useRef(null);
@@ -136,27 +135,23 @@ export default function LiquidEther({
         this.takeoverFrom = new THREE.Vector2();
         this.takeoverTo = new THREE.Vector2();
         this.onInteract = null;
-        this.enableTouch = false;
         this._onMouseMove = this.onDocumentMouseMove.bind(this);
         this._onTouchStart = this.onDocumentTouchStart.bind(this);
         this._onTouchMove = this.onDocumentTouchMove.bind(this);
         this._onTouchEnd = this.onTouchEnd.bind(this);
         this._onDocumentLeave = this.onDocumentLeave.bind(this);
       }
-      init(container, enableTouch = true) {
+      init(container) {
         this.container = container;
         this.docTarget = container.ownerDocument || null;
         const defaultView =
           (this.docTarget && this.docTarget.defaultView) || (typeof window !== 'undefined' ? window : null);
         if (!defaultView) return;
         this.listenerTarget = defaultView;
-        this.enableTouch = enableTouch;
         this.listenerTarget.addEventListener('mousemove', this._onMouseMove);
-        if (this.enableTouch) {
-          this.listenerTarget.addEventListener('touchstart', this._onTouchStart, { passive: true });
-          this.listenerTarget.addEventListener('touchmove', this._onTouchMove, { passive: true });
-          this.listenerTarget.addEventListener('touchend', this._onTouchEnd);
-        }
+        this.listenerTarget.addEventListener('touchstart', this._onTouchStart, { passive: true });
+        this.listenerTarget.addEventListener('touchmove', this._onTouchMove, { passive: true });
+        this.listenerTarget.addEventListener('touchend', this._onTouchEnd);
         if (this.docTarget) {
           this.docTarget.addEventListener('mouseleave', this._onDocumentLeave);
         }
@@ -164,11 +159,9 @@ export default function LiquidEther({
       dispose() {
         if (this.listenerTarget) {
           this.listenerTarget.removeEventListener('mousemove', this._onMouseMove);
-          if (this.enableTouch) {
-            this.listenerTarget.removeEventListener('touchstart', this._onTouchStart);
-            this.listenerTarget.removeEventListener('touchmove', this._onTouchMove);
-            this.listenerTarget.removeEventListener('touchend', this._onTouchEnd);
-          }
+          this.listenerTarget.removeEventListener('touchstart', this._onTouchStart);
+          this.listenerTarget.removeEventListener('touchmove', this._onTouchMove);
+          this.listenerTarget.removeEventListener('touchend', this._onTouchEnd);
         }
         if (this.docTarget) {
           this.docTarget.removeEventListener('mouseleave', this._onDocumentLeave);
@@ -937,7 +930,7 @@ export default function LiquidEther({
       constructor(props) {
         this.props = props;
         Common.init(props.$wrapper);
-        Mouse.init(props.$wrapper, props.enableTouch);
+        Mouse.init(props.$wrapper);
         Mouse.autoIntensity = props.autoIntensity;
         Mouse.takeoverDuration = props.takeoverDuration;
         this.lastUserInteraction = performance.now();
@@ -1025,8 +1018,7 @@ export default function LiquidEther({
       autoIntensity,
       takeoverDuration,
       autoResumeDelay,
-      autoRampDuration,
-      enableTouch
+      autoRampDuration
     });
     webglRef.current = webgl;
 
@@ -1121,8 +1113,7 @@ export default function LiquidEther({
     autoIntensity,
     takeoverDuration,
     autoResumeDelay,
-    autoRampDuration,
-    enableTouch
+    autoRampDuration
   ]);
 
   useEffect(() => {
