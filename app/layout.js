@@ -1,66 +1,38 @@
-import { Sora, Space_Grotesk } from "next/font/google";
-import { Navbar } from "@/components/Navbar";
-import { FooterCTA } from "@/components/FooterCTA";
-import { ReactiveBackground } from "@/components/ReactiveBackground";
-import { Preloader } from "@/components/Preloader";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { Toaster } from "@/components/ui/sonner";
-import "@/styles/globals.css";
-
-const sora = Sora({
-  subsets: ["latin"],
-  variable: "--font-sora",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-});
+import './globals.css'
 
 export const metadata = {
-  metadataBase: new URL("https://www.takkinship.com"),
-  title: {
-    default: "Masaba Ian Samuel | COO & Head Frontend Developer",
-    template: "%s | Masaba Ian Samuel",
-  },
-  description:
-    "Premium frontend portfolio of Masaba Ian Samuel - COO and Head Frontend Developer at Tak Kinship. UI design, design-to-code reconstruction, and scalable frontend execution.",
-  openGraph: {
-    title: "Masaba Ian Samuel Portfolio",
-    description:
-      "UI designer + frontend developer who can recreate references and improve them with production-level polish.",
-    images: ["/og-template.svg"],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Masaba Ian Samuel Portfolio",
-    description: "COO + Head Frontend Developer at Tak Kinship.",
-    images: ["/og-template.svg"],
-  },
+  title: 'Masaba Ian Samuel',
+  description: 'Portfolio of Masaba Ian Samuel — COO, frontend developer, and UI designer.',
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: ["/icon.svg"],
-    apple: ["/icon.svg"],
+    icon: '/icon.svg',
   },
-};
+}
+
+// Tiny script that runs synchronously before the body paints. It reads the
+// theme the user previously picked from localStorage and applies the
+// corresponding `data-theme` attribute on the <html> element. Without this,
+// the page would flash the default light theme for one frame on every reload
+// when the user is using dark mode. Default is light when nothing is saved.
+const themeBootstrap = `
+(function () {
+  try {
+    var saved = localStorage.getItem('theme');
+    var theme = saved === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+  }
+})();
+`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${sora.variable} ${spaceGrotesk.variable} bg-background text-foreground antialiased`}>
-        <ThemeProvider>
-          <Preloader />
-          <ReactiveBackground />
-          <div className="app-noise" aria-hidden="true" />
-          <div className="app-shell relative z-10">
-            <Navbar />
-            <main className="mx-auto w-full max-w-6xl px-5 pb-12 md:px-8">{children}</main>
-            <FooterCTA />
-          </div>
-          <Toaster richColors position="top-right" />
-        </ThemeProvider>
-      </body>
+    <html lang="en" data-theme="light">
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+      </head>
+      <body>{children}</body>
     </html>
-  );
+  )
 }
