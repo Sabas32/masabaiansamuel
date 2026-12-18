@@ -1,13 +1,10 @@
 import React from "react";
 import { useSpring, animated } from "@react-spring/web";
 
-// Same address used in `Contact` and `SiteFooter`. If any of these change,
-// keep all three places in sync.
-const EMAIL = "masabaian332@gmail.com";
+const WHATSAPP_URL = "https://wa.me/256786307411";
 
-// "LET'S TALK" was previously a non-interactive div. It now opens the user's
-// mail client straight to the real contact email — which is also wired up
-// in the contact section and the footer.
+// Opens a direct WhatsApp conversation so the primary navbar action goes to
+// the fastest contact channel.
 const LetsTalk = () => {
   const [springs, api] = useSpring(() => ({
     from: { x: 0 },
@@ -26,8 +23,10 @@ const LetsTalk = () => {
 
   return (
     <a
-      href={`mailto:${EMAIL}`}
-      aria-label={`Email ${EMAIL}`}
+      href={WHATSAPP_URL}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Message Masaba Ian Samuel on WhatsApp"
       className="nav_btn_lg nav_btn_dark flex items-center justify-center hover:bg-brblue py-6"
       onMouseEnter={() => {
         api.start({ x: 20 });

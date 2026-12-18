@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 // If any of these change, update them in both places.
 const EMAIL = "masabaian332@gmail.com";
 const BOOKING_URL = "https://cal.com/masaba-ian-samuel";
+const WHATSAPP_URL = "https://wa.me/256786307411";
 
 const ArrowUpRight = () => (
   <svg
@@ -113,7 +114,7 @@ const Contact = () => {
       </a>
 
       <div id="ct-actions" ref={ctaRef}>
-        <a id="ct-btn" href={`mailto:${EMAIL}`}>
+        <a id="ct-btn" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
           <span>SAY HELLO</span>
           <ArrowUpRight />
         </a>
