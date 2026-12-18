@@ -136,6 +136,15 @@ const Menu = ({ open, onOutsideClick, onClose }) => {
             </div>
             <div className="flex flex-col gap-2 mt-5">
               <a
+                href="/Masaba-Ian-Samuel-CV.pdf"
+                download
+                onClick={() => onClose && onClose()}
+                className="flex items-center justify-between border-2 border-fg text-fg rounded-xl px-4 py-3 text-sm tracking-widest font-semibold transition-colors duration-200 hover:bg-accent-soft"
+              >
+                <span>DOWNLOAD CV</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a
                 href={`mailto:${EMAIL}`}
                 onClick={() => onClose && onClose()}
                 className="flex items-center justify-between bg-fg text-bg rounded-xl px-4 py-3 text-sm tracking-widest font-semibold transition-transform duration-200 hover:-translate-y-0.5"
@@ -144,7 +153,7 @@ const Menu = ({ open, onOutsideClick, onClose }) => {
                 <span aria-hidden="true">↗</span>
               </a>
               <a
-              href={BOOKING_URL}
+                href={BOOKING_URL}
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => onClose && onClose()}

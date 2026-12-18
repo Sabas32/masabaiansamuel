@@ -153,6 +153,15 @@ function Navbar() {
           <div className="mt-auto pt-8 flex flex-col gap-3">
             <p className="text-fg-muted text-xs tracking-[0.2em] uppercase">Get in touch</p>
             <a
+              href="/Masaba-Ian-Samuel-CV.pdf"
+              download
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center justify-between border-2 border-fg text-fg rounded-full px-5 py-4 text-sm tracking-[0.2em] font-semibold"
+            >
+              <span>DOWNLOAD CV</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
               href={`mailto:${EMAIL}`}
               onClick={() => setMobileOpen(false)}
               className="flex items-center justify-between bg-fg text-bg rounded-full px-5 py-4 text-sm tracking-[0.2em] font-semibold"
