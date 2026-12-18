@@ -1136,6 +1136,23 @@ html {
 }
 
 @media (max-width: 768px) {
+  /* Preserve native vertical gestures over every visual layer. Effects such
+     as the hero canvas may still react to touches, but they cannot claim a
+     vertical swipe that belongs to document scrolling. */
+  html,
+  body,
+  body * {
+    touch-action: pan-y !important;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    touch-action: manipulation !important;
+  }
+
   /* Loader — tablet size */
   #loader-counter {
     font-size: 13vw;
