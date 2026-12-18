@@ -5,13 +5,37 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { deepCaseStudies } from "@/data/projects";
 
-const PROJECTS = deepCaseStudies.map(({ id, title, category, role, summary }) => ({
-  id,
-  name: title,
-  role,
-  note: summary,
-  kind: category,
-}));
+const ISCC_PROJECTS = [
+  {
+    id: "iscc-website",
+    name: "ISCC Website",
+    role: "Public website",
+    note: "The public-facing home for Interschool Coding programmes and information.",
+    href: "https://interschoolscoding.com/",
+    kind: "Live",
+  },
+  {
+    id: "iscc-system",
+    name: "ISCC System",
+    role: "Learner dashboard",
+    note: "The Interschool Coding dashboard for the learner experience and programme access.",
+    href: "https://dashboard.interschoolscoding.com/",
+    kind: "Live",
+  },
+];
+
+const PROJECTS = [
+  ...ISCC_PROJECTS,
+  ...deepCaseStudies
+    .filter(({ id }) => id !== "desn")
+    .map(({ id, title, category, role, summary }) => ({
+      id,
+      name: title,
+      role,
+      note: summary,
+      kind: category,
+    })),
+];
 
 const VENTURES = [
   {
