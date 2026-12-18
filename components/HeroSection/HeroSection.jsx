@@ -178,10 +178,13 @@ const HeroSection = () => {
 
   return (
     <>
-      {/* Loader */}
-      <div id="loader" ref={loaderRef}>
-        <div id="loader-counter" ref={loaderCounterRef}>0</div>
-      </div>
+      {/* Remove the fixed touch-blocking loader once its exit animation has
+          finished instead of leaving an invisible viewport-sized layer. */}
+      {!loaderDone && (
+        <div id="loader" ref={loaderRef}>
+          <div id="loader-counter" ref={loaderCounterRef}>0</div>
+        </div>
+      )}
 
       {/* Hero — direct children of #hero-section are parallax layers.
           Each layer's `data-depth` controls how much it moves with the cursor. */}
