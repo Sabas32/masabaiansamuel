@@ -38,15 +38,22 @@ const WORK_CONTEXT = [
   },
 ]
 
+const BACKEND_STACK = [
+  { name: 'Django', detail: 'Maintainable web backends and product APIs.' },
+  { name: 'Python', detail: 'Application logic, automation, and data workflows.' },
+  { name: 'SQL', detail: 'Querying and shaping relational product data.' },
+  { name: 'PostgreSQL', detail: 'Reliable relational storage for production systems.' },
+]
+
 const SubHeader = () => {
   return (
     <div className='min-w-0 lg:pt-[1.4vw]'>
       <div className='mx-auto flex max-w-prose flex-col gap-3 text-center text-base leading-relaxed md:gap-4 md:text-xl lg:max-w-none lg:text-left lg:leading-snug xl:gap-5 xl:text-2xl'>
         <p>
-          Masaba Ian Samuel is a COO and frontend developer building polished digital products across web and mobile.
+          Masaba Ian Samuel is a COO and frontend developer building polished digital products across web and mobile, with a primary focus on frontend experience and interface quality.
         </p>
         <p>
-          He combines product thinking, interface design, and practical engineering to deliver clear, scalable experiences.
+          He also works across backend systems when a product needs it, combining product thinking, interface design, and practical engineering to deliver clear, scalable experiences.
         </p>
       </div>
 
@@ -76,6 +83,20 @@ const SubHeader = () => {
                 {work.role}
               </p>
               <p>{work.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div className='about-inline-services mt-8 md:mt-12'>
+        <div className='about-inline-services__head'>
+          <span className='about-inline-services__label'>TECHNICAL STACK</span>
+        </div>
+        <div className='about-inline-services__grid'>
+          {BACKEND_STACK.map((technology) => (
+            <article key={technology.name} className='about-inline-services__item'>
+              <h4>{technology.name}</h4>
+              <p>{technology.detail}</p>
             </article>
           ))}
         </div>
