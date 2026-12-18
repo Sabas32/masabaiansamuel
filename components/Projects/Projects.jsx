@@ -12,7 +12,7 @@ const ISCC_PROJECTS = [
     role: "Public website",
     note: "The public-facing home for Interschool Coding programmes and information.",
     href: "https://interschoolscoding.com/",
-    kind: "Live",
+    kind: "Website",
   },
   {
     id: "iscc-system",
@@ -20,7 +20,7 @@ const ISCC_PROJECTS = [
     role: "Learner dashboard",
     note: "The Interschool Coding dashboard for the learner experience and programme access.",
     href: "https://dashboard.interschoolscoding.com/",
-    kind: "Live",
+    kind: "Dashboard",
   },
 ];
 
