@@ -1136,6 +1136,13 @@ html {
 }
 
 @media (max-width: 768px) {
+  /* Preserve native vertical gestures even over the full-screen hero. */
+  html,
+  body,
+  #hero-section {
+    touch-action: pan-y;
+  }
+
   /* Loader — tablet size */
   #loader-counter {
     font-size: 13vw;
